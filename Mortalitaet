@@ -18,6 +18,7 @@ VALUES
     ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I21.1'),
     ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I21.2'),
     ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I21.3'),
+    ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I21.4'), -- GEÄNDERT: ICD-Umstellung, bis 2024 codiert (ab 2025 I21.40/41/48)
     ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I21.40'),
     ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I21.41'),
     ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I21.48'),
@@ -106,7 +107,11 @@ VALUES
     ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.4'),
     ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.5'),
     ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.6'),
-    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.7'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.70'), -- GEÄNDERT: S06.7 ist kein gültiger Endcode, codiert wird S06.70-S06.79
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.71'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.72'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.73'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.79'),
     ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.8'),
     ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.9'),
     ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S07.0'),
@@ -198,7 +203,11 @@ VALUES
     ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.4'),
     ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.5'),
     ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.6'),
-    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.7'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.70'), -- GEÄNDERT: S06.7 ist kein gültiger Endcode, codiert wird S06.70-S06.79
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.71'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.72'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.73'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.79'),
     ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.8'),
     ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.9'),
     ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S07.0'),
@@ -316,14 +325,16 @@ INSERT INTO #MortalitaetCodeList (Kennzahl, Bezeichnung, HauptNebendiagnose, Ein
     ('D.1.15.M', 'Pneumonie', 'N', 'A', 'E84.1'),
     ('D.1.15.M', 'Pneumonie', 'N', 'A', 'E84.80'),
     ('D.1.15.M', 'Pneumonie', 'N', 'A', 'E84.87'),
+    ('D.1.15.M', 'Pneumonie', 'N', 'A', 'E84.88'), -- GEÄNDERT: ergänzt
     ('D.1.15.M', 'Pneumonie', 'N', 'A', 'E84.9'),
-    ('D.1.15.M', 'Pneumonie', 'N', 'A', 'U69.01.')
+    ('D.1.15.M', 'Pneumonie', 'N', 'A', 'U69.01'), -- GEÄNDERT: Punkt am Ende entfernt
+    ('D.1.15.M', 'Pneumonie', 'N', 'A', 'U07.1') -- GEÄNDERT: ergänzt, Ausschluss COVID-19
 
 INSERT INTO #MortalitaetCodeList (Kennzahl, Bezeichnung, HauptNebendiagnose, EinschlussAusschluss, ICD10Code) 
 SELECT DISTINCT 'D.1.15.M', 'Pneumonie', 'N', 'A', Code 
 FROM CdpCoreEntities.Entity.UszDrgAssDiagnosesCodes with (nolock)
 WHERE Code LIKE 'C%'
-    OR Code Like 'D%'
+    OR Code LIKE 'D0%' -- GEÄNDERT: statt 'D%'; nur bösartige und In-situ-Neubildungen (C, D00-D09). C44.5 (bis 2024) und C44.50/C44.59 (ab 2025) sind mit 'C%' abgedeckt
 --Auschluss Direktaufnahme (LBA ≠ 6); 
 --Alter > 19
 
@@ -334,8 +345,9 @@ VALUES
     ('J.2.1.M', 'Sepsis', 'H', 'E', 'A22.7'),
     ('J.2.1.M', 'Sepsis', 'H', 'E', 'A26.7'),
     ('J.2.1.M', 'Sepsis', 'H', 'E', 'A32.7'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A39.1'), -- GEÄNDERT: ergänzt (V6.0)
     ('J.2.1.M', 'Sepsis', 'H', 'E', 'A39.2'),
-    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A39.3'),
+    -- GEÄNDERT: A39.3 entfernt (V6.0)
     ('J.2.1.M', 'Sepsis', 'H', 'E', 'A39.4'),
     ('J.2.1.M', 'Sepsis', 'H', 'E', 'A40.0'),
     ('J.2.1.M', 'Sepsis', 'H', 'E', 'A40.1'),
@@ -540,7 +552,7 @@ WHERE 1=1
     AND CL.HauptNebendiagnose = 'H' 
     AND CL.EinschlussAusschluss = 'E'
     AND DC_H_E.IsHauptDiagn = 1 
-    AND V.[Alter_Jahre] > 19 
+    -- GEÄNDERT: Altersfilter > 19 entfernt, Sepsis hat keine Altersgrenze
 EXCEPT
 SELECT     
     Kennzahl
