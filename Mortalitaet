@@ -1,0 +1,570 @@
+
+
+drop table if exists #MortalitaetCodeList;
+create table #MortalitaetCodeList (
+    Kennzahl nvarchar(20)
+    ,Bezeichnung nvarchar(40)
+    ,EinschlussAusschluss nvarchar(1)
+    ,HauptNebendiagnose nvarchar(1)
+    ,ICD10Code nvarchar(20));
+INSERT INTO #MortalitaetCodeList (
+    Kennzahl
+    ,Bezeichnung
+    ,HauptNebendiagnose
+    ,EinschlussAusschluss
+    ,ICD10Code) 
+VALUES 
+    ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I21.0'), 
+    ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I21.1'),
+    ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I21.2'),
+    ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I21.3'),
+    ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I21.40'),
+    ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I21.41'),
+    ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I21.48'),
+    ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I21.9'),
+    ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I22.0'),
+    ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I22.1'),
+    ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I22.8'),
+    ('A.1.1.M', 'Herzinfarkt', 'H', 'E', 'I22.9')
+    --; Alter > 19
+
+INSERT INTO #MortalitaetCodeList (Kennzahl, Bezeichnung, HauptNebendiagnose, EinschlussAusschluss, ICD10Code) 
+VALUES 
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I60.0'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I60.1'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I60.2'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I60.3'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I60.4'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I60.5'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I60.6'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I60.7'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I60.8'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I60.9'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I61.0'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I61.1'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I61.2'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I61.3'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I61.4'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I61.5'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I61.6'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I61.7'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I61.8'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I61.9'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I63.0'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I63.1'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I63.2'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I63.3'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I63.4'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I63.5'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I63.6'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I63.8'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I63.9'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'H', 'E', 'I64'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'C70.0'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'C70.9'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'C71.0'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'C71.1'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'C71.2'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'C71.3'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'C71.4'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'C71.5'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'C71.6'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'C71.7'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'C71.8'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'C71.9'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'C72.8'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'C72.9'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'C79.3'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'D32.0'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'D32.9'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'D33.0'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'D33.1'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'D33.2'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'D33.7'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'D33.9'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.0'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.1'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.20'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.21'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.22'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.23'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.24'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.25'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.26'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.27'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.28'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.29'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.30'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.31'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.32'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.33'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.34'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.35'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.36'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.37'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.38'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.4'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.5'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.6'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.7'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.8'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S06.9'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S07.0'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S07.1'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S07.2'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S07.3'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S07.4'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S07.5'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S07.6'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S07.7'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S07.8'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S07.9'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S08.0'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S08.1'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S08.2'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S08.3'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S08.4'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S08.5'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S08.6'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S08.7'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S08.8'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S08.9'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S09.0'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S09.1'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S09.2'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S09.3'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S09.4'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S09.5'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S09.6'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S09.7'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S09.8'),
+    ('B.1.1.M', 'Schlaganfall gesamt', 'N', 'A', 'S09.9')
+    --Alter > 19 
+
+INSERT INTO #MortalitaetCodeList (Kennzahl, Bezeichnung, HauptNebendiagnose, EinschlussAusschluss, ICD10Code) 
+VALUES 
+    ('B.1.7.M', 'Hirninfarkt', 'H', 'E', 'I63.0'),
+    ('B.1.7.M', 'Hirninfarkt', 'H', 'E', 'I63.1'),
+    ('B.1.7.M', 'Hirninfarkt', 'H', 'E', 'I63.2'),
+    ('B.1.7.M', 'Hirninfarkt', 'H', 'E', 'I63.3'),
+    ('B.1.7.M', 'Hirninfarkt', 'H', 'E', 'I63.4'),
+    ('B.1.7.M', 'Hirninfarkt', 'H', 'E', 'I63.5'),
+    ('B.1.7.M', 'Hirninfarkt', 'H', 'E', 'I63.6'),
+    ('B.1.7.M', 'Hirninfarkt', 'H', 'E', 'I63.8'),
+    ('B.1.7.M', 'Hirninfarkt', 'H', 'E', 'I63.9'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'C70.0'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'C70.9'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'C71.0'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'C71.1'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'C71.2'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'C71.3'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'C71.4'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'C71.5'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'C71.6'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'C71.7'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'C71.8'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'C71.9'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'C72.8'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'C72.9'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'C79.3'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'D32.0'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'D32.9'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'D33.0'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'D33.1'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'D33.2'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'D33.7'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'D33.9'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.0'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.1'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.20'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.21'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.22'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.23'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.24'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.25'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.26'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.27'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.28'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.29'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.30'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.31'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.32'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.33'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.34'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.35'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.36'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.37'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.38'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.4'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.5'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.6'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.7'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.8'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S06.9'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S07.0'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S07.1'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S07.2'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S07.3'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S07.4'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S07.5'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S07.6'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S07.7'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S07.8'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S07.9'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S08.0'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S08.1'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S08.2'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S08.3'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S08.4'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S08.5'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S08.6'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S08.7'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S08.8'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S08.9'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S09.0'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S09.1'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S09.2'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S09.3'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S09.4'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S09.5'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S09.6'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S09.7'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S09.8'),
+    ('B.1.7.M', 'Hirninfarkt', 'N', 'A', 'S09.9')
+    --Alter > 19 
+
+INSERT INTO #MortalitaetCodeList (Kennzahl, Bezeichnung, HauptNebendiagnose, EinschlussAusschluss, ICD10Code) 
+    VALUES 
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'A48.1'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J10.0'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J11.0'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J12.0'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J12.1'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J12.2'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J12.3'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J12.8'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J12.9'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J13'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J14'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J15.0'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J15.1'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J15.2'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J15.3'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J15.4'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J15.5'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J15.6'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J15.7'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J15.8'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J15.9'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J16.0'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J16.8'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J17.0'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J17.1'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J17.2'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J17.3'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J17.8'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J18.0'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J18.1'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J18.2'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J18.8'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J18.9'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J69.0'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J69.1'),
+    ('D.1.1.M', 'Pneumonie gesamt', 'H', 'E', 'J69.8')
+    --Alter keine Einschränkungen
+
+INSERT INTO #MortalitaetCodeList (Kennzahl, Bezeichnung, HauptNebendiagnose, EinschlussAusschluss, ICD10Code) 
+    VALUES 
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'A48.1'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J10.0'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J11.0'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J12.0'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J12.1'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J12.2'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J12.3'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J12.8'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J12.9'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J13'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J14'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J15.0'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J15.1'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J15.2'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J15.3'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J15.4'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J15.5'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J15.6'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J15.7'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J15.8'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J15.9'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J16.0'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J16.8'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J17.0'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J17.1'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J17.2'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J17.3'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J17.8'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J18.0'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J18.1'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J18.2'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J18.8'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'E', 'J18.9'),
+    ('D.1.15.M', 'Pneumonie', 'H', 'A', 'J69.0'), --Ausschlussdiagnose
+    ('D.1.15.M', 'Pneumonie', 'H', 'A', 'J69.1'), --Ausschlussdiagnose
+    ('D.1.15.M', 'Pneumonie', 'H', 'A', 'J69.8'), --Ausschlussdiagnose
+
+    ('D.1.15.M', 'Pneumonie', 'N', 'A', 'E84.0'),
+    ('D.1.15.M', 'Pneumonie', 'N', 'A', 'E84.1'),
+    ('D.1.15.M', 'Pneumonie', 'N', 'A', 'E84.80'),
+    ('D.1.15.M', 'Pneumonie', 'N', 'A', 'E84.87'),
+    ('D.1.15.M', 'Pneumonie', 'N', 'A', 'E84.9'),
+    ('D.1.15.M', 'Pneumonie', 'N', 'A', 'U69.01.')
+
+INSERT INTO #MortalitaetCodeList (Kennzahl, Bezeichnung, HauptNebendiagnose, EinschlussAusschluss, ICD10Code) 
+SELECT DISTINCT 'D.1.15.M', 'Pneumonie', 'N', 'A', Code 
+FROM CdpCoreEntities.Entity.UszDrgAssDiagnosesCodes with (nolock)
+WHERE Code LIKE 'C%'
+    OR Code Like 'D%'
+--Auschluss Direktaufnahme (LBA ≠ 6); 
+--Alter > 19
+
+INSERT INTO #MortalitaetCodeList (Kennzahl, Bezeichnung, HauptNebendiagnose, EinschlussAusschluss, ICD10Code) 
+VALUES 
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A02.1'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A20.7'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A22.7'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A26.7'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A32.7'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A39.2'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A39.3'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A39.4'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A40.0'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A40.1'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A40.2'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A40.3'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A40.8'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A40.9'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A41.0'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A41.1'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A41.2'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A41.3'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A41.4'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A41.51'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A41.52'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A41.58'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A41.8'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'A41.9'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'R57.2'),
+    ('J.2.1.M', 'Sepsis', 'H', 'E', 'R65.1')
+
+--select * FROM #MortalitaetCodeList;
+
+;with Ausgetretene as (
+SELECT --top 1000
+    fal.Patientennummer
+    ,fal.UszIshFalContextKey AccountCmpdId
+    ,fal.FallnummerNeu
+    ,pat.Sex
+    ,fal.FallendeDtTm
+    ,DATEDIFF(DAY, pat.Geburtsdatum, fal.FallendeDtTm)/365.25 [Alter_Jahre]
+    ,concat(YEAR(fal.FallendeDtTm), '-', RIGHT('0' + CAST(MONTH(fal.FallendeDtTm) AS VARCHAR(2)), 2)) Monat
+    ,fal.AufenthaltvorEintritt
+    ,fal.AufenthNachAustritt
+    ,fal.Fallart
+FROM [CdpCoreEntities].[Entity].[UszIshFal] fal with (nolock)
+    INNER JOIN [CdpCoreEntities].[Entity].[UszIshPat] pat with (nolock)
+        ON fal.MRNCmpdId = pat.MRNCmpdId 
+where 1=1 
+    AND fal.Fallart = 'S'
+    AND fal.AufenthNachAustritt is not null
+    AND fal.FallendeDtTm < dateadd(year, -6, GETDATE())
+    --AND AufenthNachAustritt = '00' --Todesfall
+)
+,Herzinfarkt as(
+SELECT     
+    Kennzahl
+    ,V.*
+FROM Ausgetretene V
+    INNER JOIN CdpCoreEntities.Entity.UszDrgAssDiagnosesCodes DC_H_E with (nolock)
+        ON V.AccountCmpdId = DC_H_E.AccountCmpdId
+    INNER JOIN #MortalitaetCodeList CL 
+        ON DC_H_E.Code = CL.ICD10Code
+WHERE 1=1
+    AND DC_H_E.Kat = 'ICD10'
+    AND CL.Kennzahl = 'A.1.1.M'
+    AND CL.HauptNebendiagnose = 'H' 
+    AND CL.EinschlussAusschluss = 'E'
+    AND DC_H_E.IsHauptDiagn = 1 
+    AND V.[Alter_Jahre] > 19
+)
+,SchlaganfallGesamt as(
+SELECT     
+    Kennzahl
+    ,V.*
+FROM Ausgetretene V
+    INNER JOIN CdpCoreEntities.Entity.UszDrgAssDiagnosesCodes DC_H_E with (nolock)
+        ON V.AccountCmpdId = DC_H_E.AccountCmpdId
+    INNER JOIN #MortalitaetCodeList CL 
+        ON DC_H_E.Code = CL.ICD10Code
+WHERE 1=1
+    AND DC_H_E.Kat = 'ICD10'
+    AND CL.Kennzahl = 'B.1.1.M'
+    AND CL.HauptNebendiagnose = 'H' 
+    AND CL.EinschlussAusschluss = 'E'
+    AND DC_H_E.IsHauptDiagn = 1 
+    AND V.[Alter_Jahre] > 19
+EXCEPT
+SELECT     
+    Kennzahl
+    ,V.*
+FROM Ausgetretene V
+    INNER JOIN CdpCoreEntities.Entity.UszDrgAssDiagnosesCodes DC_H_E with (nolock)
+        ON V.AccountCmpdId = DC_H_E.AccountCmpdId
+    INNER JOIN #MortalitaetCodeList CL 
+        ON DC_H_E.Code = CL.ICD10Code
+WHERE 1=1
+    AND DC_H_E.Kat = 'ICD10'
+    AND CL.Kennzahl = 'B.1.1.M'
+    AND CL.HauptNebendiagnose = 'N' 
+    AND CL.EinschlussAusschluss = 'A'
+    AND DC_H_E.IsHauptDiagn is null 
+)
+,Hirninfarkt as(
+SELECT     
+    Kennzahl
+    ,V.*
+FROM Ausgetretene V
+    INNER JOIN CdpCoreEntities.Entity.UszDrgAssDiagnosesCodes DC_H_E with (nolock)
+        ON V.AccountCmpdId = DC_H_E.AccountCmpdId
+    INNER JOIN #MortalitaetCodeList CL 
+        ON DC_H_E.Code = CL.ICD10Code
+WHERE 1=1
+    AND DC_H_E.Kat = 'ICD10'
+    AND CL.Kennzahl = 'B.1.7.M'
+    AND CL.HauptNebendiagnose = 'H' 
+    AND CL.EinschlussAusschluss = 'E'
+    AND DC_H_E.IsHauptDiagn = 1 
+    AND V.[Alter_Jahre] > 19
+EXCEPT
+SELECT     
+    Kennzahl
+    ,V.*
+FROM Ausgetretene V
+    INNER JOIN CdpCoreEntities.Entity.UszDrgAssDiagnosesCodes DC_H_E with (nolock)
+        ON V.AccountCmpdId = DC_H_E.AccountCmpdId
+    INNER JOIN #MortalitaetCodeList CL 
+        ON DC_H_E.Code = CL.ICD10Code
+WHERE 1=1
+    AND DC_H_E.Kat = 'ICD10'
+    AND CL.Kennzahl = 'B.1.7.M'
+    AND CL.HauptNebendiagnose = 'N' 
+    AND CL.EinschlussAusschluss = 'A'
+    AND DC_H_E.IsHauptDiagn is null 
+)
+,PneumonieGesamt as(
+SELECT     
+    Kennzahl
+    ,V.*
+FROM Ausgetretene V
+    INNER JOIN CdpCoreEntities.Entity.UszDrgAssDiagnosesCodes DC_H_E with (nolock)
+        ON V.AccountCmpdId = DC_H_E.AccountCmpdId
+    INNER JOIN #MortalitaetCodeList CL 
+        ON DC_H_E.Code = CL.ICD10Code
+WHERE 1=1
+    AND DC_H_E.Kat = 'ICD10'
+    AND CL.Kennzahl = 'D.1.1.M'
+    AND CL.HauptNebendiagnose = 'H' 
+    AND CL.EinschlussAusschluss = 'E'
+    AND DC_H_E.IsHauptDiagn = 1 
+    --AND V.[Alter_Jahre] > 19 --keine Alterseinschränkung
+EXCEPT
+SELECT     
+    Kennzahl
+    ,V.*
+FROM Ausgetretene V
+    INNER JOIN CdpCoreEntities.Entity.UszDrgAssDiagnosesCodes DC_H_E with (nolock)
+        ON V.AccountCmpdId = DC_H_E.AccountCmpdId
+    INNER JOIN #MortalitaetCodeList CL 
+        ON DC_H_E.Code = CL.ICD10Code
+WHERE 1=1
+    AND DC_H_E.Kat = 'ICD10'
+    AND CL.Kennzahl = 'D.1.1.M'
+    AND CL.HauptNebendiagnose = 'N' 
+    AND CL.EinschlussAusschluss = 'A'
+    AND DC_H_E.IsHauptDiagn is null 
+    AND V.AufenthaltvorEintritt != '06'
+)
+,Pneumonie as(
+SELECT     
+    Kennzahl
+    ,V.*
+FROM Ausgetretene V
+    INNER JOIN CdpCoreEntities.Entity.UszDrgAssDiagnosesCodes DC_H_E with (nolock)
+        ON V.AccountCmpdId = DC_H_E.AccountCmpdId
+    INNER JOIN #MortalitaetCodeList CL 
+        ON DC_H_E.Code = CL.ICD10Code
+WHERE 1=1
+    AND DC_H_E.Kat = 'ICD10'
+    AND CL.Kennzahl = 'D.1.15.M'
+    AND CL.HauptNebendiagnose = 'H' 
+    AND CL.EinschlussAusschluss = 'E'
+    AND DC_H_E.IsHauptDiagn = 1 
+    AND V.[Alter_Jahre] > 19 
+EXCEPT
+SELECT     
+    Kennzahl
+    ,V.*
+FROM Ausgetretene V
+    INNER JOIN CdpCoreEntities.Entity.UszDrgAssDiagnosesCodes DC_H_E with (nolock)
+        ON V.AccountCmpdId = DC_H_E.AccountCmpdId
+    INNER JOIN #MortalitaetCodeList CL 
+        ON DC_H_E.Code = CL.ICD10Code
+WHERE 1=1
+    AND DC_H_E.Kat = 'ICD10'
+    AND CL.Kennzahl = 'D.1.15.M'
+    AND CL.HauptNebendiagnose = 'N' 
+    AND CL.EinschlussAusschluss = 'A'
+    AND DC_H_E.IsHauptDiagn is null 
+)
+,Sepsis as(
+SELECT     
+    Kennzahl
+    ,V.*
+FROM Ausgetretene V
+    INNER JOIN CdpCoreEntities.Entity.UszDrgAssDiagnosesCodes DC_H_E with (nolock)
+        ON V.AccountCmpdId = DC_H_E.AccountCmpdId
+    INNER JOIN #MortalitaetCodeList CL 
+        ON DC_H_E.Code = CL.ICD10Code
+WHERE 1=1
+    AND DC_H_E.Kat = 'ICD10'
+    AND CL.Kennzahl = 'J.2.1.M'
+    AND CL.HauptNebendiagnose = 'H' 
+    AND CL.EinschlussAusschluss = 'E'
+    AND DC_H_E.IsHauptDiagn = 1 
+    AND V.[Alter_Jahre] > 19 
+EXCEPT
+SELECT     
+    Kennzahl
+    ,V.*
+FROM Ausgetretene V
+    INNER JOIN CdpCoreEntities.Entity.UszDrgAssDiagnosesCodes DC_H_E with (nolock)
+        ON V.AccountCmpdId = DC_H_E.AccountCmpdId
+    INNER JOIN #MortalitaetCodeList CL 
+        ON DC_H_E.Code = CL.ICD10Code
+WHERE 1=1
+    AND DC_H_E.Kat = 'ICD10'
+    AND CL.Kennzahl = 'D.1.15.M'
+    AND CL.HauptNebendiagnose = 'N' 
+    AND CL.EinschlussAusschluss = 'A'
+    AND DC_H_E.IsHauptDiagn is null 
+)
+SELECT * FROM Herzinfarkt
+UNION ALL 
+SELECT * FROM SchlaganfallGesamt
+UNION ALL 
+SELECT * FROM Hirninfarkt
+UNION ALL 
+SELECT * FROM PneumonieGesamt
+UNION ALL 
+SELECT * FROM Pneumonie
+UNION ALL 
+SELECT * FROM Sepsis
